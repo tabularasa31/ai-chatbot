@@ -108,8 +108,15 @@ def register(
     Register a new user.
 
     Returns user info only — no JWT token until email is verified.
-    Sends verification email. Errors: 400 (invalid input), 409 (email exists), 500 (db error).
+    Sends verification email. Errors: 400 (invalid input), 403 (registration closed in
+    production), 409 (email exists), 500 (db error).
     """
+    if settings.environment == "production":
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Registration is closed.",
+        )
+
     user = register_user(body.email, body.password, db)
 
     # Generate verification token and send email

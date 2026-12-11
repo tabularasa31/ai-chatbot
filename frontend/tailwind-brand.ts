@@ -218,10 +218,6 @@ export const brandThemeExtend = {
   maxWidth: {
     measure: "34rem",
   },
-  height: {
-    demo: "30rem",
-    "demo-sm": "35rem",
-  },
   borderRadius: {
     tag: "4px",
     control: "8px",

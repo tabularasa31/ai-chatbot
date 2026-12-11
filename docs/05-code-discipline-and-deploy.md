@@ -382,7 +382,7 @@ Visit https://app.yourdomain.com
 
 The loader and widget UI deploy together from a single Vercel project (`chat9-widget`, root `frontend/apps/widget-app`); the dashboard project (`getchat9.live`) deploys independently. Cache rules live in `frontend/apps/widget-app/vercel.json` — short TTL on `/widget.js` and `/v1/index.html`, year-long immutable on `/v1/assets/*`.
 
-**Smoke test:** `.github/workflows/widget-smoke.yml` polls `widget.getchat9.live` after merges that touch widget paths and asserts cache headers, CSP, and the loader IIFE shape.
+**Smoke test:** `.github/workflows/widget-smoke.yml` (manual run) polls `widget.getchat9.live` and asserts cache headers, CSP, and the loader IIFE shape.
 
 ---
 

@@ -5,11 +5,9 @@ name: RU edge check
 # bot protection can answer proxied browser requests with a challenge page,
 # which never completes inside the cross-site widget iframe, so the widget
 # breaks while widget.getchat9.live itself stays healthy and Sentry sees
-# nothing. A failed scheduled run emails the user who last edited the cron.
+# nothing. Manual only since the service shut down.
 
 on:
-  schedule:
-    - cron: "*/15 * * * *"
   workflow_dispatch:
 
 concurrency:

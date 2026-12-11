@@ -1,13 +1,11 @@
 "use client";
 
-import { useState, useEffect, Suspense, type ReactNode } from "react";
+import { useState, useEffect, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import { api, markSession, takeSignOutReason } from "@/lib/api";
 import {
   AuthCard,
-  AuthFooter,
   AuthHeading,
-  AuthLink,
   AuthSkeleton,
   AuthSubmit,
   StandaloneLink,
@@ -45,14 +43,10 @@ function LoginForm() {
     if (takeSignOutReason() === "workspace_deleted") setWorkspaceDeleted(true);
   }, []);
 
-  let notice: ReactNode = null;
+  let notice: string | null = null;
   if (unverified) notice = NOT_VERIFIED_NOTICE;
   else if (workspaceDeleted)
-    notice = (
-      <>
-        Your tenant was deleted, along with your account. <AuthLink href="/signup">Register again</AuthLink> to start a new one.
-      </>
-    );
+    notice = "Your tenant was deleted, along with your account.";
   else if (sessionExpired) notice = "Your session expired. Sign in again.";
   else if (urlNotVerified) notice = NOT_VERIFIED_NOTICE;
 
@@ -120,10 +114,6 @@ function LoginForm() {
         {formError && <LoadError message={formError} />}
         <AuthSubmit submitting={submitting} label="Sign in" loadingLabel="Signing in…" />
       </form>
-      <AuthFooter>
-        No account yet?
-        <StandaloneLink href="/signup">Create account</StandaloneLink>
-      </AuthFooter>
     </AuthCard>
   );
 }

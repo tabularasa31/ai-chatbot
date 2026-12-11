@@ -615,13 +615,6 @@ const sendJson = <T>(url: string, method: string, json: unknown, fallback: strin
 
 export const api = {
   auth: {
-    register(email: string, password: string): Promise<{ user: AuthUser }> {
-      return request(`${BASE_URL}/auth/register`, "Registration failed", {
-        method: "POST",
-        json: { email, password },
-        skipAuthRedirect: true,
-      });
-    },
     login(email: string, password: string): Promise<AuthSession> {
       return request(`${BASE_URL}/auth/login`, "Login failed", {
         method: "POST",

@@ -38,6 +38,19 @@ def test_register_duplicate_email(tenant: TestClient) -> None:
     assert "already registered" in response.json()["detail"].lower()
 
 
+def test_register_closed_in_production(
+    tenant: TestClient, db_session, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from backend.core.config import settings
+    from backend.models import User
+
+    monkeypatch.setattr(settings, "environment", "production")
+    email = "late@example.com"
+    response = tenant.post("/auth/register", json={"email": email, "password": "SecurePass1!"})
+    assert response.status_code == 403
+    assert db_session.query(User).filter(User.email == email).first() is None
+
+
 def test_auth_journey_register_verify_login_me(tenant: TestClient, db_session) -> None:
     """register -> unverified login rejected -> verify -> login (JWT + cookie,
     claims, expiry) -> /auth/me via header and via cookie -> logout clears cookie.

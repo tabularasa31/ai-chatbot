@@ -9,7 +9,7 @@ import { ThemeMenu } from "@/components/ui/theme-menu";
 import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/components/ui/utils";
 import { resolveScheme } from "@/lib/scheme";
-import { authLinkClasses, standaloneLinkClasses } from "./link-classes";
+import { standaloneLinkClasses } from "./link-classes";
 
 type AuthCardProps = { centered?: boolean } & HTMLAttributes<HTMLDivElement>;
 
@@ -67,14 +67,6 @@ export function AuthHeading({ children, moveFocus }: { children: string; moveFoc
     <h1 ref={heading} tabIndex={-1} className="mb-6 text-h1 text-fg focus:outline-none">
       {children}
     </h1>
-  );
-}
-
-export function AuthLink({ href, children }: { href: string; children: ReactNode }) {
-  return (
-    <Link href={href} className={authLinkClasses}>
-      {children}
-    </Link>
   );
 }
 

@@ -13,3 +13,5 @@ export function toAbsoluteUrl(path: string): string {
   const normalizedPath = path.startsWith("/") ? path : `/${path}`;
   return `${getSiteUrl()}${normalizedPath}`;
 }
+
+export const REPOSITORY_URL = "https://github.com/tabularasa31/ai-chatbot";

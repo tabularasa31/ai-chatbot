@@ -5,15 +5,10 @@
 ![Python 3.11](https://img.shields.io/badge/python-3.11-blue.svg)
 ![FastAPI](https://img.shields.io/badge/FastAPI-0.111-green.svg)
 ![Next.js](https://img.shields.io/badge/Next.js-14-black.svg)
-![Railway](https://img.shields.io/badge/Railway-Deploy-0B0D0E.svg)
-![Vercel](https://img.shields.io/badge/Vercel-Deploy-000000.svg)
 
-Chat9 is a multi-tenant SaaS in production: a company (a *tenant*) connects its documentation, gets an embeddable widget, and its visitors get grounded answers in their own language. When the bot cannot help, the conversation moves to a human operator without leaving the widget.
+> **Project status: finished.** The hosted service shut down in December 2026 and is no longer developed. The code stays here as a reference and can still be run locally.
 
-| | |
-|---|---|
-| **Product** | https://getchat9.live |
-| **API reference (Swagger)** | https://api.getchat9.live/docs |
+Chat9 was a multi-tenant SaaS that ran in production: a company (a *tenant*) connects its documentation, gets an embeddable widget, and its visitors get grounded answers in their own language. When the bot cannot help, the conversation moves to a human operator without leaving the widget.
 
 ![Operator inbox: the bot hands a conversation to a human](docs/screenshots/inbox.png)
 
@@ -57,7 +52,7 @@ flowchart LR
     API -.-> OBS[Observability]
 ```
 
-**Stack:** Python 3.11, FastAPI, PostgreSQL + pgvector, Redis + ARQ, Next.js 14, Preact + Vite, OpenAI, Brevo, Langfuse, Sentry, PostHog. Hosted on Railway (API, worker, database) and Vercel (dashboard, widget).
+**Stack:** Python 3.11, FastAPI, PostgreSQL + pgvector, Redis + ARQ, Next.js 14, Preact + Vite, OpenAI, Brevo, Langfuse, Sentry, PostHog. It was hosted on Railway (API, worker, database) and Vercel (dashboard, widget).
 
 A chat turn goes through a fixed pipeline: injection guard → relevance guard → retrieval → generation → post-generation checks, streamed to the widget over SSE. Anything that should survive a deploy or be retried — crawls, embeddings, e-mail — runs on the worker.
 
@@ -71,7 +66,7 @@ A chat turn goes through a fixed pipeline: injection guard → relevance guard �
 - **Prompt caching by design** — the system prompt is byte-stable across turns so the provider cache prefix holds; request-specific context goes after it.
 - **Escalation state machine** — explicit requests for a human escalate at once; bot-initiated handoffs ask the visitor first and do not fire on a single weak answer ([`backend/escalation/`](backend/escalation/)).
 - **Async end to end** on the critical chat path: `AsyncSession`, `AsyncOpenAI`, SSE streaming that releases its DB connection before the stream starts.
-- **Answer-quality evals** — golden datasets run against a live bot and are graded with deterministic metrics plus Claude as LLM-as-judge, nightly and on demand ([`backend/evals/`](backend/evals/)).
+- **Answer-quality evals** — golden datasets run against a live bot and are graded with deterministic metrics plus Claude as LLM-as-judge, on demand ([`backend/evals/`](backend/evals/)).
 - **Deploy safety** — CI rejects a second Alembic head, the OpenAPI schema is generated from code rather than fetched from a running API, and model prices are checked for drift.
 
 ---
@@ -122,7 +117,7 @@ npm run dev                             # http://localhost:3000
 | `DATABASE_URL` | Backend | PostgreSQL connection string |
 | `JWT_SECRET` | Backend | Secret for JWT (min 32 chars) |
 | `ENCRYPTION_KEY` | Backend | Fernet key for tenant OpenAI key encryption |
-| `ENVIRONMENT` | Backend | `development` or `production` |
+| `ENVIRONMENT` | Backend | `development` or `production`; registration is closed in `production` |
 | `FRONTEND_URL` | Backend | Dashboard URL |
 | `CORS_ALLOWED_ORIGINS` | Backend | Allowed dashboard origins |
 | `AUTH_COOKIE_DOMAIN` | Backend | Parent cookie domain shared by dashboard and API |
@@ -146,11 +141,13 @@ make test           # SQLite + pgvector (needs the db container)
 
 Tests drive real requests through the FastAPI app; only the network edge (OpenAI, Langfuse) is stubbed. Retrieval quality is asserted against real pgvector. Grouped suites and the eval workflow are described in [`docs/06-developer-test-runbook.md`](docs/06-developer-test-runbook.md).
 
-GitHub Actions ([`.github/workflows/`](.github/workflows/)) run lint, the test suite, the frontend build and a migration-head check on every PR, plus nightly answer-quality evals and a widget smoke test.
+GitHub Actions ([`.github/workflows/`](.github/workflows/)) run lint, the test suite, the frontend build and a migration-head check on every PR, with answer-quality evals and a widget smoke test available as manual runs.
 
 ---
 
 ## Embedding the widget
+
+The hosts below belonged to the hosted service; replace them with your own.
 
 ```html
 <script>window.Chat9Config={widgetUrl:"https://getchat9.live"};</script>

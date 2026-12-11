@@ -40,7 +40,7 @@ it as well (`nginx -t` reports a duplicate zone otherwise).
 
 ## Watching it
 
-`.github/workflows/ru-edge-check.yml` probes the edge every 15 minutes the way a
+`.github/workflows/ru-edge-check.yml` probes the edge on demand the way a
 browser inside the widget iframe does, and fails on a Vercel challenge
 (`x-vercel-mitigated`), a non-200 widget page or asset, or an unhealthy API.
 The cached location must cover every path the iframe loads: anything that falls

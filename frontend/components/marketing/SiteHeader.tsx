@@ -7,10 +7,16 @@ import { Menu, X } from "lucide-react";
 import { Logo } from "@/components/Logo";
 import { FOCUS_RING } from "@/components/ui/button";
 import { cn } from "@/components/ui/utils";
+import { REPOSITORY_URL } from "@/lib/site";
 import { CONTAINER, navLinkClasses } from "./classes";
-import { useSignedIn } from "./useSignedIn";
 
 const MENU_ID = "site-menu";
+
+const LINKS = [
+  { href: "/docs", label: "Docs" },
+  { href: "/blog", label: "Blog" },
+  { href: REPOSITORY_URL, label: "Source code" },
+];
 
 function isCurrent(pathname: string, href: string): boolean {
   return pathname === href || pathname.startsWith(`${href}/`);
@@ -18,7 +24,6 @@ function isCurrent(pathname: string, href: string): boolean {
 
 export function SiteHeader() {
   const pathname = usePathname();
-  const signedIn = useSignedIn();
   const [open, setOpen] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
 
@@ -37,12 +42,6 @@ export function SiteHeader() {
     return () => document.removeEventListener("keydown", closeOnEscape);
   }, [open]);
 
-  const links = [
-    { href: "/docs", label: "Docs" },
-    { href: "/blog", label: "Blog" },
-    signedIn ? { href: "/dashboard", label: "Dashboard" } : { href: "/login", label: "Sign in" },
-  ];
-
   return (
     <header className="bg-canvas">
       <div className="border-b border-line">
@@ -55,7 +54,7 @@ export function SiteHeader() {
             <Logo size={22} textClassName="text-xl text-fg" />
           </Link>
           <nav aria-label="Main" className="hidden items-center md:flex">
-            {links.map(({ href, label }) => {
+            {LINKS.map(({ href, label }) => {
               const current = isCurrent(pathname, href);
               return (
                 <Link
@@ -89,7 +88,7 @@ export function SiteHeader() {
       {open && (
         <nav id={MENU_ID} aria-label="Menu" className="border-b border-line md:hidden">
           <ul>
-            {links.map(({ href, label }) => {
+            {LINKS.map(({ href, label }) => {
               const current = isCurrent(pathname, href);
               return (
                 <li key={href}>

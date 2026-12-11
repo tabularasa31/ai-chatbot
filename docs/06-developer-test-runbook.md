@@ -243,7 +243,7 @@ Two workflows ship in `.github/workflows/`:
   Markdown summary as a PR comment when the input is set; uploads
   `report.json` + `report.md` (and `diff.md` if `compare_with` was
   passed) as workflow artifacts.
-- **`eval-nightly.yml`** — `cron: "0 2 * * *"` (02:00 UTC). Runs
+- **`eval-nightly.yml`** — manual run. Runs
   every dataset against the staging bot and opens a labelled
   `[eval] regression` GitHub Issue when the pass rate drops below
   `vars.EVAL_REGRESSION_THRESHOLD` (default 0.85).

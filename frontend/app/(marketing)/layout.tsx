@@ -6,7 +6,7 @@ import type { Metadata } from 'next';
 // `opengraph-image` file convention in this segment.
 export const metadata: Metadata = {
   description:
-    'Chat9 answers support questions from your documentation. Upload files or add your docs site, paste one snippet, and hand off to your team when the bot cannot answer.',
+    'Chat9 was a support chatbot that answered from a company\'s own documentation. The service has shut down; the source code is available.',
   robots: {
     index: true,
     follow: true,

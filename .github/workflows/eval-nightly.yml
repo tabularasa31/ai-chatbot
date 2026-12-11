@@ -1,6 +1,6 @@
-name: Eval (nightly)
+name: Eval (all datasets)
 
-# Nightly answer-quality eval against the deployed staging bot. Runs
+# Answer-quality eval against the deployed staging bot. Runs
 # every dataset and opens a GitHub Issue when the pass rate drops
 # below REGRESSION_THRESHOLD.
 #
@@ -13,10 +13,6 @@ name: Eval (nightly)
 #                                  of cases that must pass to count as healthy
 
 on:
-  schedule:
-    # 02:00 UTC = 06:00 Tbilisi (project tz). Quiet hours, gives Anthropic
-    # / OpenAI rate budget for the morning standup review.
-    - cron: "0 2 * * *"
   workflow_dispatch:
 
 permissions:

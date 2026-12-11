@@ -1,9 +1,6 @@
 name: Model prices
 
 on:
-  schedule:
-    # Weekly: price cuts land whenever OpenAI ships, not when we open a PR.
-    - cron: "17 6 * * 1"
   pull_request:
     branches: [main]
     paths:

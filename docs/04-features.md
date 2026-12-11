@@ -17,7 +17,7 @@ Chat9 is a SaaS platform that lets businesses embed an AI support bot on their w
 
 ### Registration and login
 
-Users sign up with email + password. Passwords are hashed with bcrypt. On login, the server issues a **JWT access token** (stateless, no server-side session). All dashboard API calls carry this token in `Authorization: Bearer <token>`.
+Registration is closed in production: the service is shut down, and `POST /auth/register` answers `403` when `ENVIRONMENT=production`. On any other environment users sign up with email + password. Passwords are hashed with bcrypt. On login, the server issues a **JWT access token** (stateless, no server-side session). All dashboard API calls carry this token in `Authorization: Bearer <token>`.
 
 ### Email verification
 

@@ -2,16 +2,16 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { CodeSnippet } from '@/components/marketing/CodeSnippet';
 import { DefinitionRows, type DefinitionRow } from '@/components/marketing/DefinitionRows';
-import { DemoSlot, HOW_THE_BOT_ANSWERS_HREF } from '@/components/marketing/DemoSlot';
 import { MarketingShell } from '@/components/marketing/MarketingShell';
-import { PrimaryAction } from '@/components/marketing/PrimaryAction';
 import { CONTAINER, standaloneLinkClasses } from '@/components/marketing/classes';
+import { buttonClasses } from '@/components/ui/button';
+import { InlineNotice } from '@/components/ui/inline-notice';
 import { cn } from '@/components/ui/utils';
-import { getSiteUrl } from '@/lib/site';
+import { REPOSITORY_URL, getSiteUrl } from '@/lib/site';
 
 const TITLE = 'Chat9 — AI support chatbot for your docs';
 const DESCRIPTION =
-  'Chat9 answers support questions from your documentation. Upload files or add your docs site, paste one snippet, and hand off to your team when the bot cannot answer.';
+  'Chat9 was a support chatbot that answered from a company\'s own documentation and handed off to a person when it could not. The service has shut down; the source code is available.';
 
 const EMBED_SNIPPET = `<script src="https://widget.getchat9.live/widget.js" data-bot-id="YOUR_BOT_PUBLIC_ID"></script>
 <script>
@@ -20,11 +20,11 @@ const EMBED_SNIPPET = `<script src="https://widget.getchat9.live/widget.js" data
 
 const SETUP_ROWS: DefinitionRow[] = [
   {
-    title: 'Add your documentation',
+    title: 'Add the documentation',
     content: (
       <p>
-        Upload PDF, Markdown, HTML, Word, plain-text or OpenAPI files, or add your docs site by URL. A URL
-        source is re-crawled every week unless you change the schedule.
+        A company uploaded PDF, Markdown, HTML, Word, plain-text or OpenAPI files, or added its docs site by
+        URL. URL sources were re-crawled on a schedule.
       </p>
     ),
   },
@@ -32,10 +32,7 @@ const SETUP_ROWS: DefinitionRow[] = [
     title: 'Paste the snippet',
     content: (
       <>
-        <p>
-          Add this before the closing {'</body>'} tag. The widget runs in an iframe, so it cannot read your
-          page.
-        </p>
+        <p>One snippet put the widget on the website, in an iframe that could not read the host page.</p>
         <CodeSnippet code={EMBED_SNIPPET} />
       </>
     ),
@@ -44,43 +41,32 @@ const SETUP_ROWS: DefinitionRow[] = [
     title: 'See what visitors ask',
     content: (
       <p>
-        Unanswered lists the questions visitors asked that the bot could not answer, with a drafted reply you
-        can edit and publish to the FAQ.
+        Unanswered listed the questions the bot could not answer, with a drafted reply to edit and publish to
+        the FAQ.
       </p>
     ),
   },
 ];
 
-const CONDITION_ROWS: DefinitionRow[] = [
+const DESIGN_ROWS: DefinitionRow[] = [
   {
-    title: 'Cost',
-    content: <p>Chat9 is free during early access. OpenAI usage is billed to you directly by OpenAI.</p>,
-  },
-  {
-    title: 'Your OpenAI key',
+    title: 'OpenAI key',
     content: (
-      <p>
-        Answers and document embeddings run on your own OpenAI API key, which you add in Settings. Chat9 stores
-        it encrypted.
-      </p>
+      <p>Answers and document embeddings ran on each company&apos;s own OpenAI API key, stored encrypted.</p>
     ),
   },
   {
     title: 'Languages',
-    content: <p>The bot replies in the language the visitor writes in, and keeps it for the rest of the chat.</p>,
+    content: <p>The bot replied in the language the visitor wrote in, and kept it for the rest of the chat.</p>,
   },
   {
     title: 'Personal data',
     content: (
       <p>
-        Emails, phone numbers, card numbers, API keys and IP addresses in a visitor&apos;s message are masked
-        before the text reaches OpenAI. Your Inbox shows the original wording.
+        Emails, phone numbers, card numbers, API keys and IP addresses in a visitor&apos;s message were masked
+        before the text reached OpenAI.
       </p>
     ),
-  },
-  {
-    title: 'Limits',
-    content: <p>Up to 100 documents per account, 50 MB per document, 1,000 characters per visitor message.</p>,
   },
 ];
 
@@ -147,72 +133,50 @@ function LandingJsonLd() {
 const SECTION_GAP = 'space-y-16 md:space-y-24';
 
 export default function LandingPage() {
-  const demoBotId = process.env.NEXT_PUBLIC_CHAT9_BOT_ID?.trim();
-  if (!demoBotId && process.env.NODE_ENV === 'development') {
-    console.warn('NEXT_PUBLIC_CHAT9_BOT_ID is not set: the landing page renders without the live demo.');
-  }
-
   return (
     <MarketingShell>
       <LandingJsonLd />
       <div className={cn(CONTAINER, SECTION_GAP, 'py-12 md:py-16')}>
-        <section className="lg:grid lg:grid-cols-12 lg:items-start lg:gap-x-6">
-          <div className={cn('lg:col-span-5', !demoBotId && 'max-w-measure lg:col-span-12')}>
-            <h1 className="text-display text-fg">Answer support questions from your own documentation</h1>
-            <p className="mt-6 max-w-measure text-body text-fg">
-              Upload your files or add your docs site, paste one snippet on your website, and the bot answers
-              visitors in the language they write in. When it cannot answer, it hands the conversation to your
-              team.
-            </p>
-            <div className="mt-8">
-              <PrimaryAction />
-            </div>
-            <p className="mt-3 text-caption text-fg-muted">
-              Free during early access. You bring your own OpenAI API key.
-            </p>
-            {!demoBotId && (
-              <Link href={HOW_THE_BOT_ANSWERS_HREF} className={cn(standaloneLinkClasses, 'mt-2')}>
-                See how the bot answers questions
-              </Link>
-            )}
+        <section className="max-w-measure">
+          <InlineNotice>Chat9 shut down in December 2026. Registration is closed.</InlineNotice>
+          <h1 className="mt-8 text-display text-fg">A support bot that answered from your own documentation</h1>
+          <p className="mt-6 text-body text-fg">
+            Companies added their docs, pasted one snippet on their website, and the bot answered visitors in the
+            language they wrote in. When it could not answer, it handed the conversation to a person.
+          </p>
+          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2">
+            <a href={REPOSITORY_URL} className={buttonClasses({ variant: 'primary' })}>
+              View the source code
+            </a>
+            <Link href="/blog/how-chat9-ai-bot-works" className={standaloneLinkClasses}>
+              How the bot answered questions
+            </Link>
           </div>
-          {demoBotId && (
-            <div className="mt-12 lg:col-span-6 lg:col-start-7 lg:mt-0">
-              <DemoSlot botId={demoBotId} />
-            </div>
-          )}
         </section>
 
         <section>
-          <h2 className="mb-8 text-h2 text-fg">From signup to a live widget in 5-10 minutes</h2>
+          <h2 className="mb-8 text-h2 text-fg">How setup worked</h2>
           <DefinitionRows list="ol" rows={SETUP_ROWS} />
         </section>
 
         <section className="max-w-measure">
-          <h2 className="text-h2 text-fg">When the bot cannot answer, your team takes over</h2>
+          <h2 className="text-h2 text-fg">When the bot could not answer, a person took over</h2>
           <p className="mt-4 text-body text-fg">
-            If the bot cannot find a confident answer in your documentation, or the visitor asks for a person,
-            Chat9 opens a ticket, emails your support address and keeps the chat open.
+            If the bot found no confident answer in the documentation, or the visitor asked for a person, Chat9
+            opened a ticket, emailed the support address and kept the chat open.
           </p>
           <p className="mt-4 text-body text-fg">
-            In Inbox you see the visitor&apos;s whole history. Take the conversation and reply; the bot stays
-            silent while you hold it. If the visitor has not seen your reply after five minutes, Chat9 emails it
-            to them.
+            An operator saw the visitor&apos;s whole history in Inbox and replied there, while the bot stayed
+            silent. A reply the visitor had not seen after five minutes went to them by email.
           </p>
           <Link href="/docs/dashboard-features" className={cn(standaloneLinkClasses, 'mt-2')}>
-            How Inbox works
+            How Inbox worked
           </Link>
         </section>
 
         <section>
-          <h2 className="mb-8 text-h2 text-fg">Before you sign up</h2>
-          <DefinitionRows list="ul" rows={CONDITION_ROWS} />
-          <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2">
-            <PrimaryAction />
-            <Link href="/docs/getting-started" className={standaloneLinkClasses}>
-              Read the getting-started guide
-            </Link>
-          </div>
+          <h2 className="mb-8 text-h2 text-fg">How it was built</h2>
+          <DefinitionRows list="ul" rows={DESIGN_ROWS} />
         </section>
       </div>
     </MarketingShell>

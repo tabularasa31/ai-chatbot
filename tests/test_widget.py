@@ -7,6 +7,7 @@ import hmac
 import uuid
 from unittest.mock import Mock
 
+import httpx
 import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy.orm import Session
@@ -1307,7 +1308,7 @@ def test_widget_chat_openai_unavailable_degrades_gracefully(
     mock_openai_client.embeddings.create.return_value.data = [Mock(embedding=[0.1] * 1536)]
     mock_openai_client.chat.completions.create.side_effect = APIError(
         "Service unavailable",
-        request=Mock(),
+        request=httpx.Request("POST", "https://api.openai.com/v1/chat/completions"),
         body=None,
     )
 

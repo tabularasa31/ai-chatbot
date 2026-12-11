@@ -6,6 +6,7 @@ import uuid
 from datetime import datetime
 from unittest.mock import Mock, patch
 
+import httpx
 import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy.orm import Session
@@ -1564,7 +1565,11 @@ def test_widget_manual_escalate_openai_error_returns_503(
     db_session.commit()
 
     async def _raise_api_error(*args, **kwargs):
-        raise APIError("Service unavailable", request=Mock(), body=None)
+        raise APIError(
+            "Service unavailable",
+            request=httpx.Request("POST", "https://api.openai.com/v1/chat/completions"),
+            body=None,
+        )
 
     monkeypatch.setattr("backend.widget.routes.perform_manual_escalation", _raise_api_error)
 
